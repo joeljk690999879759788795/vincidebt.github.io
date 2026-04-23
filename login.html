@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inloggen – VinciDebt</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body style="background: linear-gradient(135deg, #FFFFFF 0%, #F8F8F8 60%, #FAFAFA 100%);">
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="logo">
+    <img src="vincidebt logo.jpeg" alt="VinciDebt Logo" style="height: 32px; width: auto;">
+    <span>Vinci</span><span style="color: var(--gold);">Debt</span>
+  </a>
+  <div class="nav-buttons">
+    <a href="chatbot.html" class="nav-link-btn">✉ AI Support</a>
+    <a href="register.html" class="nav-cta">Registreren</a>
+  </div>
+</nav>
+
+<!-- LOGIN SECTION -->
+<div class="auth-container">
+  <div class="auth-card">
+<div class="auth-header">
+      <div style="text-align: center; margin-bottom: 16px;">
+        <img src="vincidebt logo.jpeg" alt="VinciDebt Logo" style="height: 36px; width: auto;" class="logo-float">
+      </div>
+      <div class="auth-logo">
+        <img src="vincidebt logo.jpeg" alt="VinciDebt Logo" style="height: 32px; width: auto;">
+        <span>Vinci</span><span>Debt</span>
+      </div>
+      <h2 class="auth-title">Inloggen</h2>
+      <p class="auth-subtitle">Welkom terug! Meld u aan op uw account</p>
+    </div>
+
+    <form class="auth-form" id="loginForm">
+      <div class="field">
+        <label for="email">E-mailadres</label>
+        <input type="email" id="email" placeholder="info@voorbeeld.nl" required>
+      </div>
+
+      <div class="field">
+        <label for="password">Wachtwoord</label>
+        <input type="password" id="password" placeholder="••••••••" required>
+      </div>
+
+      <div class="alert alert-error" id="errorMessage" style="display:none;"></div>
+
+      <button type="submit" class="btn-primary" style="width: 100%; padding: 15px; font-size: 15px;">Inloggen</button>
+    </form>
+
+    <div class="form-link" style="margin-top: 28px;">
+      Nog geen account? <a href="register.html">Registreer u nu</a>
+    </div>
+
+    <div class="form-link" style="margin-top: 16px;">
+      <a href="#" onclick="resetPassword()">Wachtwoord vergeten?</a>
+    </div>
+
+    <div class="alert alert-success" id="demoInfo" style="margin-top: 28px; display: none;">
+      <strong>Demo Credentials:</strong><br>
+      E-mail: test@vincidebt.nl<br>
+      Wachtwoord: demo123
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+  document.getElementById('loginForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+    const errorDiv = document.getElementById('errorMessage');
+
+    // Demo credentials
+    if (email === 'test@vincidebt.nl' && password === 'demo123') {
+      // Store user session
+      localStorage.setItem('user', JSON.stringify({
+        email: email,
+        name: 'Jan Jansen',
+        avatar: 'J'
+      }));
+      
+      // Send email notification
+      sendEmailNotification({
+        to: email,
+        subject: 'Inlog Bevestiging - VinciDebt',
+        message: 'U bent succesvol ingelogd op uw VinciDebt account.'
+      });
+
+      // Redirect to dashboard
+      window.location.href = 'dashboard.html';
+    } else {
+      errorDiv.textContent = 'Onjuist e-mailadres of wachtwoord. Probeer "test@vincidebt.nl" / "demo123"';
+      errorDiv.style.display = 'block';
+    }
+  });
+
+  document.getElementById('demoInfo').style.display = 'block';
+
+  function resetPassword() {
+    alert('Een e-mail met wachtwoord-reset instructies is verzonden naar uw adres. Controleer uw inbox.');
+    sendEmailNotification({
+      to: document.getElementById('email').value || 'info@voorbeeld.nl',
+      subject: 'Wachtwoord Reset - VinciDebt',
+      message: 'Klik op deze link om uw wachtwoord opnieuw in te stellen: https://vincidebt.nl/reset-password'
+    });
+  }
+
+  function sendEmailNotification(data) {
+    console.log('📧 E-mail verzonden:', data);
+    // Simulate email send
+    const notification = createNotification({
+      title: 'E-mail verzonden',
+      message: `E-mail verzonden naar: ${data.to}`,
+      type: 'success'
+    });
+  }
+
+  function createNotification(data) {
+    const notif = document.createElement('div');
+    notif.className = `notification ${data.type}`;
+    notif.textContent = `${data.title}: ${data.message}`;
+    document.body.appendChild(notif);
+    
+    setTimeout(() => notif.remove(), 5000);
+    return notif;
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact & Hulp – VinciDebt</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="logo">
+    <img src="vincidebt logo.jpeg" alt="VinciDebt Logo" style="height: 32px; width: auto;">
+    <span>Vinci</span><span style="color: var(--gold);">Debt</span>
+  </a>
+  <div class="nav-buttons">
+    <a href="chatbot.html" class="nav-link-btn">✉ AI Support</a>
+    <a href="login.html" class="nav-link-btn">Inloggen</a>
+  </div>
+</nav>
+
+<!-- CONTACT -->
+<section style="padding-top: 140px; background: #FFFFFF;">
+  <div class="container">
+    <div class="section-label">Contact</div>
+    <h2>Neem Contact<br><em>Met Ons Op</em></h2>
+    <div class="gold-line"></div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 56px; margin-top: 56px;">
+      <!-- CONTACT FORM -->
+      <div>
+        <div style="text-align: center; margin-bottom: 32px;">
+          <img src="vincidebt logo.jpeg" alt="VinciDebt" style="height: 40px; width: auto;">
+        </div>
+        <h3 style="margin-bottom: 24px;">Stuur Ons Een Bericht</h3>
+        <form onsubmit="submitContactForm(event)">
+          <div class="field" style="margin-bottom: 20px;">
+            <label>Voornaam</label>
+            <input type="text" placeholder="Jan" required>
+          </div>
+
+          <div class="field" style="margin-bottom: 20px;">
+            <label>E-mailadres</label>
+            <input type="email" placeholder="jan@voorbeeld.nl" required>
+          </div>
+
+          <div class="field" style="margin-bottom: 20px;">
+            <label>Onderwerp</label>
+            <select required>
+              <option value="">Selecteer een onderwerp</option>
+              <option>Algemene vraag</option>
+              <option>Technische ondersteuning</option>
+              <option>Facturingsvraag</option>
+              <option>Klacht</option>
+              <option>Overige</option>
+            </select>
+          </div>
+
+          <div class="field" style="margin-bottom: 20px;">
+            <label>Bericht</label>
+            <textarea placeholder="Uw bericht..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary" style="width: 100%;">Verzenden</button>
+        </form>
+      </div>
+
+      <!-- CONTACT INFO -->
+      <div>
+        <h3 style="margin-bottom: 24px;">Contactinformatie</h3>
+
+        <div class="contact-item">
+          <div class="contact-icon">☎</div>
+          <div class="contact-detail">
+            <h5>Telefoon</h5>
+            <p style="margin-bottom: 4px;">+31 (0)20 123 4567</p>
+            <p style="font-size: 12px; color: var(--muted);">Ma–Zo: 08:00–22:00</p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">✉</div>
+          <div class="contact-detail">
+            <h5>E-mail</h5>
+            <p>info@vincidebt.nl</p>
+            <p style="font-size: 12px; color: var(--muted);">Antwoord binnen 24 uur</p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">•</div>
+          <div class="contact-detail">
+            <h5>Live Chat</h5>
+            <p>Beschikbaar op weekdagen</p>
+            <p style="font-size: 12px; color: var(--muted);">09:00–18:00</p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">◆</div>
+          <div class="contact-detail">
+            <h5>Kantoor</h5>
+            <p>Kalverstraat 50<br>1012 NE Amsterdam<br>Nederland</p>
+          </div>
+        </div>
+
+        <hr style="border: none; border-top: 1px solid var(--border); margin: 32px 0;">
+
+        <h4 style="margin-bottom: 12px; color: var(--white);">Openingstijden</h4>
+        <ul style="list-style: none; font-size: 13px; color: var(--muted);">
+          <li>Ma–Vr: 09:00–18:00</li>
+          <li>Zaterdag: 10:00–16:00</li>
+          <li>Zondag: Gesloten</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section style="background: var(--navy);">
+  <div class="container">
+    <div class="section-label">FAQ</div>
+    <h2>Veelgestelde<br><em>Vragen</em></h2>
+
+    <div style="margin-top: 44px;">
+      <details style="background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 12px;">
+        <summary style="padding: 20px; cursor: pointer; color: var(--white); font-weight: 500;">
+          Hoe lang duurt schuldsanering?
+        </summary>
+        <div style="padding: 0 20px 20px;">
+          <p style="color: var(--muted);">Dit verschilt per situatie. Gemiddeld duurt het 3-5 jaar. Dit hangt af van de totale schuld, uw inkomen, en de bereidheid van schuldeisers tot onderhandeling.</p>
+        </div>
+      </details>
+
+      <details style="background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 12px;">
+        <summary style="padding: 20px; cursor: pointer; color: var(--white); font-weight: 500;">
+          Kan ik mijn huis verliezen?
+        </summary>
+        <div style="padding: 0 20px 20px;">
+          <p style="color: var(--muted);">Niet automatisch. Onder bepaalde voorwaarden kan een hypotheekhouder tot verkoop overgaan, maar wij proberen dit altijd voor u te voorkomen.</p>
+        </div>
+      </details>
+
+      <details style="background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 12px;">
+        <summary style="padding: 20px; cursor: pointer; color: var(--white); font-weight: 500;">
+          Wat gebeurt er met mijn creditcard?
+        </summary>
+        <div style="padding: 0 20px 20px;">
+          <p style="color: var(--muted);">Creditcardschulden worden opgenomen in uw schuldsaneringsplan. Bestaande kaarten kunnen worden opgeschort, maar dit kan per geval verschillen.</p>
+        </div>
+      </details>
+
+      <details style="background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 12px;">
+        <summary style="padding: 20px; cursor: pointer; color: var(--white); font-weight: 500;">
+          Kan ik geld lenen tijdens schuldsanering?
+        </summary>
+        <div style="padding: 0 20px 20px;">
+          <p style="color: var(--muted);">Dit is lastig maar niet onmogelijk. Wij adviseren u om dit niet te doen, maar in noodsituaties kan het onder bepaalde voorwaarden.</p>
+        </div>
+      </details>
+
+      <details style="background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 8px;">
+        <summary style="padding: 20px; cursor: pointer; color: var(--white); font-weight: 500;">
+          Hoeveel geld moet ik minimaal besparen?
+        </summary>
+        <div style="padding: 0 20px 20px;">
+          <p style="color: var(--muted);">Dit hangt af van uw schuld en inkomen. We proberen minimaal 20-30% van uw schulden kwijt te schelden.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">Vinci<span>Debt</span></div>
+      <p>Professioneel schuldbeheer met een team van meer dan 1.300 gecertificeerde managers.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Diensten</h4>
+      <ul>
+        <li><a href="index.html#diensten">Alle Diensten</a></li>
+        <li><a href="pricing.html">Prijzen</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Bedrijf</h4>
+      <ul>
+        <li><a href="index.html#team">Ons team</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="contact-help.html">Contact</a></li>
+        <li><a href="#">Privacy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 VinciDebt B.V. — KvK: 84721936</p>
+    <p style="color:var(--gold);font-size:13px;">Gecertificeerd · Betrouwbaar · Resultaatgericht</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script>
+  function submitContactForm(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(e.target);
+    const data = {
+      name: formData.get('voornaam'),
+      email: formData.get('email'),
+      subject: formData.get('subject'),
+      message: formData.get('message')
+    };
+
+    showNotification({
+      title: 'Bericht Verzonden',
+      message: 'Dank u wel! We nemen zo snel mogelijk contact met u op.',
+      type: 'success'
+    });
+
+    sendEmailNotification({
+      to: data.email,
+      subject: `Bericht Ontvangen: ${data.subject}`,
+      message: `Dank u voor uw bericht. Ons team zal u binnenkort antwoorden.\n\nUw bericht: "${data.message}"`
+    });
+
+    e.target.reset();
+  }
+
+  function showNotification(data) {
+    const notif = document.createElement('div');
+    notif.className = `notification ${data.type}`;
+    notif.innerHTML = `<strong>${data.title}:</strong> ${data.message}`;
+    document.body.appendChild(notif);
+    
+    setTimeout(() => notif.remove(), 5000);
+  }
+
+  function sendEmailNotification(data) {
+    console.log('📧 E-mail verzonden:', data);
+  }
+</script>
+
+</body>
+</html>

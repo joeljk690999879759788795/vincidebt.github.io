@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Chatbot – VinciDebt</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .chatbot-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 380px;
+    max-height: 600px;
+    background: var(--deep);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    display: flex;
+    flex-direction: column;
+    z-index: 999;
+    overflow: hidden;
+    animation: slideUp 0.3s ease;
+  }
+
+  @keyframes slideUp {
+    from {
+      transform: translateY(20px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  .chatbot-header {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: #000000;
+    padding: 16px;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .chatbot-close {
+    background: none;
+    border: none;
+    color: #000000;
+    font-size: 20px;
+    cursor: pointer;
+  }
+
+  .chatbot-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: #F5F5F5;
+  }
+
+  .message {
+    display: flex;
+    gap: 8px;
+    animation: fadeIn 0.3s ease;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .message.bot {
+    justify-content: flex-start;
+  }
+
+  .message.user {
+    justify-content: flex-end;
+  }
+
+  .message-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .message.bot .message-avatar {
+    background: var(--gold);
+    color: var(--navy);
+  }
+
+  .message-bubble {
+    max-width: 70%;
+    padding: 10px 14px;
+    border-radius: 8px;
+    word-wrap: break-word;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .message.bot .message-bubble {
+    background: rgba(201,168,76,0.1);
+    color: #000000;
+    border: 1px solid rgba(201,168,76,0.3);
+  }
+
+  .message.user .message-bubble {
+    background: var(--gold);
+    color: #000000;
+  }
+
+  .chatbot-input {
+    display: flex;
+    gap: 8px;
+    padding: 12px;
+    border-top: 1px solid var(--border);
+  }
+
+  .chatbot-input input {
+    flex: 1;
+    background: rgba(255,255,255,0.8);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 6px;
+    padding: 8px 12px;
+    color: #333333;
+    font-size: 13px;
+  }
+
+  .chatbot-input input::placeholder {
+    color: #999999;
+  }
+
+  .chatbot-input button {
+    background: var(--gold);
+    border: none;
+    color: #000000;
+    width: 36px;
+    height: 36px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 18px;
+    transition: all 0.3s;
+  }
+
+  .chatbot-input button:hover {
+    background: var(--gold-light);
+  }
+
+  .typing-indicator {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
+
+  .typing-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: typing 1.4s infinite;
+  }
+
+  .typing-dot:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+
+  .typing-dot:nth-child(3) {
+    animation-delay: 0.4s;
+  }
+
+  @keyframes typing {
+    0%, 60%, 100% { opacity: 0.3; }
+    30% { opacity: 1; }
+  }
+
+  .chat-toggle {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 56px;
+    height: 56px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(201,168,76,0.3);
+    font-size: 24px;
+    transition: all 0.3s;
+    z-index: 998;
+  }
+
+  .chat-toggle:hover {
+    background: var(--gold-light);
+    transform: scale(1.1);
+  }
+
+  @media (max-width: 480px) {
+    .chatbot-container {
+      width: calc(100% - 20px);
+      max-height: calc(100vh - 40px);
+    }
+  }
+</style>
+</head>
+<body class="light-section">
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="logo">
+    <img src="vincidebt logo.jpeg" alt="VinciDebt Logo" style="height: 32px; width: auto;">
+    <span>Vinci</span><span style="color: var(--gold);">Debt</span>
+  </a>
+  <div class="nav-buttons">
+    <a href="login.html" class="nav-link-btn">Inloggen</a>
+    <a href="register.html" class="nav-cta">Gratis Consult</a>
+  </div>
+</nav>
+
+<!-- CHATBOT DEMO PAGE -->
+<section style="padding-top: 140px; min-height: 100vh;">
+  <div class="container">
+    <div class="section-label">AI Ondersteuning</div>
+    <h2>Onze Hulprijke AI<br><em>Chatbot</em></h2>
+    <div class="gold-line"></div>
+    
+    <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 8px; padding: 40px; text-align: center; margin-top: 56px;">
+    <div style="font-size: 80px; margin-bottom: 24px; background: rgba(201,168,76,0.08); width: 100px; height: 100px; display: flex; align-items: center; justify-content: center; border-radius: 12px; margin-left: auto; margin-right: auto;">
+      <img src="vincidebt logo.jpeg" alt="VinciDebt" style="height: 60px; width: auto;">
+    </div>
+      <h3 style="margin-bottom: 12px;">VinciBot AI Support</h3>
+      <p style="color: var(--muted); margin-bottom: 28px; font-size: 15px; max-width: 600px; margin-left: auto; margin-right: auto;">
+        Onze geavanceerde AI-chatbot staat 24/7 klaar om u te helpen met al uw vragen over schuldbeheer, prijzen, diensten en nog veel meer.
+      </p>
+      <button class="btn-primary" onclick="openChatbot()" style="padding: 15px 36px; font-size: 15px;">💬 Open Chatbot</button>
+    </div>
+
+    <div style="margin-top: 56px;">
+      <h3 style="margin-bottom: 28px;">Wat kan de chatbot?</h3>
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;">
+        <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 8px; padding: 24px;">
+          <div style="font-size: 40px; margin-bottom: 16px;">❓</div>
+          <h4 style="margin-bottom: 8px; color: var(--white);">Vragen Beantwoorden</h4>
+          <p style="font-size: 13px; color: var(--muted);">Stel al uw vragen en ontvang direct antwoord</p>
+        </div>
+
+        <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 8px; padding: 24px;">
+          <div style="font-size: 40px; margin-bottom: 16px;">⚡</div>
+          <h4 style="margin-bottom: 8px; color: var(--white);">Snelle Respons</h4>
+          <p style="font-size: 13px; color: var(--muted);">Onmiddellijke antwoorden 24/7</p>
+        </div>
+
+        <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 8px; padding: 24px;">
+          <div style="font-size: 40px; margin-bottom: 16px;">😊</div>
+          <h4 style="margin-bottom: 8px; color: var(--white);">Altijd Behulpzaam</h4>
+          <p style="font-size: 13px; color: var(--muted);">Vriendelijk en begripvol</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHATBOT WIDGET -->
+<div id="chatbotWidget" class="chatbot-container" style="display: none;">
+  <div class="chatbot-header">
+    <span>🤖 VinciBot AI</span>
+    <button class="chatbot-close" onclick="closeChatbot()">×</button>
+  </div>
+  <div class="chatbot-messages" id="chatMessages">
+    <div class="message bot">
+      <div class="message-avatar">🤖</div>
+      <div class="message-bubble">Hallo! 👋 Ik ben VinciBot, uw AI-assistent. Hoe kan ik u vandaag helpen?</div>
+    </div>
+  </div>
+  <div class="chatbot-input">
+    <input type="text" id="chatInput" placeholder="Typ hier uw vraag..." onkeypress="handleKeyPress(event)">
+    <button onclick="sendMessage()">➤</button>
+  </div>
+</div>
+
+<!-- TOGGLE BUTTON -->
+<div id="chatToggle" class="chat-toggle" onclick="openChatbot()" style="display: flex;">💬</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">Vinci<span>Debt</span></div>
+      <p>Professioneel schuldbeheer met AI-ondersteuning.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="chatbot.html">AI Chatbot</a></li>
+        <li><a href="contact-help.html">Contact</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 VinciDebt B.V. — KvK: 84721936</p>
+    <p style="color:var(--gold);font-size:13px;">100% Gratis · Altijd Beschikbaar</p>
+  </div>
+</footer>
+
+<script>
+  const responses = [
+    "Sorry, hier kan ik je niet mee helpen!"
+  ];
+
+  function openChatbot() {
+    document.getElementById('chatbotWidget').style.display = 'flex';
+    document.getElementById('chatToggle').style.display = 'none';
+    document.getElementById('chatInput').focus();
+  }
+
+  function closeChatbot() {
+    document.getElementById('chatbotWidget').style.display = 'none';
+    document.getElementById('chatToggle').style.display = 'flex';
+  }
+
+  function sendMessage() {
+    const input = document.getElementById('chatInput');
+    const message = input.value.trim();
+    
+    if (!message) return;
+
+    // Add user message
+    addMessage(message, 'user');
+    input.value = '';
+
+    // Show typing indicator
+    const messagesContainer = document.getElementById('chatMessages');
+    const typingDiv = document.createElement('div');
+    typingDiv.className = 'message bot';
+    typingDiv.innerHTML = `
+      <div class="message-avatar">🤖</div>
+      <div class="message-bubble">
+        <div class="typing-indicator">
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+        </div>
+      </div>
+    `;
+    messagesContainer.appendChild(typingDiv);
+    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+    // Simulate response delay
+    setTimeout(() => {
+      typingDiv.remove();
+      const response = responses[Math.floor(Math.random() * responses.length)];
+      addMessage(response, 'bot');
+    }, 800 + Math.random() * 400);
+  }
+
+  function addMessage(text, sender) {
+    const messagesContainer = document.getElementById('chatMessages');
+    const messageDiv = document.createElement('div');
+    messageDiv.className = `message ${sender}`;
+    
+    if (sender === 'bot') {
+      messageDiv.innerHTML = `
+        <div class="message-avatar">🤖</div>
+        <div class="message-bubble">${text}</div>
+      `;
+    } else {
+      messageDiv.innerHTML = `
+        <div class="message-bubble">${text}</div>
+      `;
+    }
+    
+    messagesContainer.appendChild(messageDiv);
+    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+  }
+
+  function handleKeyPress(event) {
+    if (event.key === 'Enter') {
+      sendMessage();
+    }
+  }
+
+  // Easter egg: Show info on page load
+  console.log('%c🤖 VinciBot AI Chatbot Loaded', 'color: #C9A84C; font-size: 14px; font-weight: bold;');
+  console.log('%c⚠️ Dit is niet echt AI - alleen humor! 😄', 'color: #E74C3C; font-size: 12px;');
+</script>
+
+</body>
+</html>

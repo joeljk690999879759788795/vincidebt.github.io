@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VinciDebt – Professioneel Schuldbeheer</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0A1628;
+    --deep: #0D1F3C;
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --ivory: #F5F0E8;
+    --white: #FFFFFF;
+    --muted: #8A9BB5;
+    --border: rgba(201,168,76,0.2);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--ivory);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 22px 60px;
+    background: rgba(10,22,40,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; font-weight: 700;
+    color: var(--white); letter-spacing: 1px;
+  }
+  .logo span { color: var(--gold); }
+
+  .nav-links { display: flex; gap: 38px; list-style: none; }
+  .nav-links a {
+    font-size: 14px; font-weight: 400; color: var(--muted);
+    text-decoration: none; letter-spacing: 0.5px;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    background: var(--gold); color: var(--navy);
+    padding: 10px 26px; border-radius: 2px;
+    font-size: 13px; font-weight: 500; letter-spacing: 0.8px;
+    text-decoration: none; transition: background 0.3s;
+  }
+  .nav-cta:hover { background: var(--gold-light); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 140px 60px 100px;
+    position: relative; overflow: hidden;
+    background: linear-gradient(135deg, #0A1628 0%, #0D1F3C 60%, #091525 100%);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -100px; left: 30%;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(201,168,76,0.05) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center; max-width: 1300px; margin: 0 auto; width: 100%;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(201,168,76,0.12); border: 1px solid var(--border);
+    padding: 6px 16px; border-radius: 50px;
+    font-size: 12px; letter-spacing: 1.5px; color: var(--gold);
+    margin-bottom: 32px; text-transform: uppercase;
+  }
+  .hero-badge::before {
+    content: ''; width: 6px; height: 6px;
+    background: var(--gold); border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; } 50% { opacity: 0.3; }
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 72px; font-weight: 600; line-height: 1.05;
+    color: var(--white); margin-bottom: 28px;
+  }
+  h1 em { font-style: italic; color: var(--gold); }
+
+  .hero-sub {
+    font-size: 17px; color: var(--muted); line-height: 1.8;
+    max-width: 480px; margin-bottom: 44px;
+  }
+
+  .hero-actions { display: flex; gap: 16px; align-items: center; }
+
+  .btn-primary {
+    background: var(--gold); color: var(--navy);
+    padding: 15px 36px; border-radius: 2px;
+    font-size: 14px; font-weight: 500; letter-spacing: 0.8px;
+    text-decoration: none; transition: all 0.3s;
+    border: none; cursor: pointer;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  .btn-ghost {
+    background: transparent; color: var(--ivory);
+    padding: 15px 36px; border-radius: 2px;
+    font-size: 14px; font-weight: 400; letter-spacing: 0.5px;
+    text-decoration: none; border: 1px solid rgba(245,240,232,0.2);
+    transition: all 0.3s; cursor: pointer;
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 8px; padding: 44px;
+    backdrop-filter: blur(10px);
+  }
+
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .stat { text-align: center; padding: 24px; background: rgba(201,168,76,0.05); border-radius: 6px; border: 1px solid var(--border); }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px; font-weight: 700; color: var(--gold);
+  }
+  .stat-label { font-size: 12px; color: var(--muted); letter-spacing: 1px; margin-top: 6px; text-transform: uppercase; }
+
+  .team-row {
+    display: flex; align-items: center; gap: 14px;
+    margin-top: 28px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+  }
+  .avatars { display: flex; }
+  .avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: linear-gradient(135deg, #2A4A7F, #1A3060);
+    border: 2px solid var(--navy);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; color: var(--gold); margin-left: -10px;
+    font-family: 'Cormorant Garamond', serif;
+  }
+  .avatar:first-child { margin-left: 0; }
+  .team-text { font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .team-text strong { color: var(--ivory); display: block; }
+
+  /* ─── SECTION BASE ─── */
+  section { padding: 110px 60px; }
+  .container { max-width: 1300px; margin: 0 auto; }
+
+  .section-label {
+    display: inline-block;
+    font-size: 11px; letter-spacing: 3px; color: var(--gold);
+    text-transform: uppercase; margin-bottom: 18px;
+  }
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px; font-weight: 600; color: var(--white);
+    line-height: 1.1; margin-bottom: 20px;
+  }
+  h2 em { font-style: italic; color: var(--gold); }
+
+  .section-intro { font-size: 16px; color: var(--muted); line-height: 1.8; max-width: 560px; }
+
+  /* ─── HOE HET WERKT ─── */
+  .how { background: var(--deep); }
+
+  .steps {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 1px; background: var(--border);
+    border: 1px solid var(--border); border-radius: 8px;
+    overflow: hidden; margin-top: 64px;
+  }
+  .step {
+    background: var(--deep); padding: 44px 36px;
+    position: relative; transition: background 0.3s;
+  }
+  .step:hover { background: rgba(201,168,76,0.06); }
+  .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 56px; color: rgba(201,168,76,0.15); font-weight: 700;
+    line-height: 1; margin-bottom: 20px;
+  }
+  .step-title { font-size: 18px; color: var(--white); margin-bottom: 12px; font-weight: 500; }
+  .step-desc { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+  /* ─── DIENSTEN ─── */
+  .diensten { background: var(--navy); }
+  .diensten-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 56px; }
+
+  .dienst-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+
+  .dienst-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 6px; padding: 40px;
+    transition: all 0.4s; position: relative; overflow: hidden;
+  }
+  .dienst-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0; transition: opacity 0.4s;
+  }
+  .dienst-card:hover { border-color: rgba(201,168,76,0.4); transform: translateY(-6px); }
+  .dienst-card:hover::before { opacity: 1; }
+
+  .dienst-icon {
+    width: 52px; height: 52px; border-radius: 6px;
+    background: rgba(201,168,76,0.1); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; margin-bottom: 24px;
+  }
+  .dienst-title { font-size: 20px; color: var(--white); margin-bottom: 12px; font-weight: 500; }
+  .dienst-desc { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+  /* ─── TEAM ─── */
+  .team-section { background: var(--deep); }
+
+  .team-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+
+  .team-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 44px; }
+  .ts { padding: 28px; background: rgba(201,168,76,0.06); border: 1px solid var(--border); border-radius: 6px; }
+  .ts-num { font-family: 'Cormorant Garamond', serif; font-size: 40px; color: var(--gold); font-weight: 700; }
+  .ts-label { font-size: 12px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-top: 4px; }
+
+  .team-visual {
+    display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px;
+    padding: 40px; background: rgba(255,255,255,0.02);
+    border: 1px solid var(--border); border-radius: 8px;
+  }
+  .member-dot {
+    width: 44px; height: 44px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; color: var(--gold);
+    font-family: 'Cormorant Garamond', serif;
+    background: linear-gradient(135deg, rgba(201,168,76,0.15), rgba(201,168,76,0.05));
+    border: 1px solid rgba(201,168,76,0.2);
+    transition: all 0.3s;
+  }
+  .member-dot:hover { background: rgba(201,168,76,0.25); transform: scale(1.15); }
+  .member-dot.active { background: rgba(201,168,76,0.3); border-color: var(--gold); }
+
+  /* ─── TESTIMONIALS ─── */
+  .testimonials { background: var(--navy); }
+  .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 56px; }
+  .testi {
+    background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+    border-radius: 6px; padding: 36px;
+  }
+  .stars { color: var(--gold); font-size: 16px; margin-bottom: 20px; letter-spacing: 2px; }
+  .testi-text { font-size: 15px; color: var(--ivory); line-height: 1.8; font-style: italic; margin-bottom: 24px; }
+  .testi-author { display: flex; align-items: center; gap: 14px; }
+  .testi-avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: linear-gradient(135deg, #2A4A7F, #1A3060);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif; color: var(--gold); font-size: 15px;
+  }
+  .testi-name { font-size: 14px; color: var(--white); font-weight: 500; }
+  .testi-loc { font-size: 12px; color: var(--muted); }
+
+  /* ─── CTA ─── */
+  .cta-section {
+    background: linear-gradient(135deg, #0D1F3C 0%, #0A1628 100%);
+    border-top: 1px solid var(--border);
+    text-align: center; padding: 120px 60px;
+    position: relative; overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 800px; height: 400px;
+    background: radial-gradient(ellipse, rgba(201,168,76,0.07) 0%, transparent 70%);
+  }
+  .cta-section h2 { max-width: 700px; margin: 0 auto 20px; }
+  .cta-section p { color: var(--muted); max-width: 500px; margin: 0 auto 44px; line-height: 1.8; }
+  .cta-actions { display: flex; gap: 16px; justify-content: center; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #060F1C;
+    border-top: 1px solid var(--border);
+    padding: 60px 60px 36px;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 56px; }
+  .footer-brand p { font-size: 14px; color: var(--muted); line-height: 1.8; margin-top: 16px; max-width: 280px; }
+  .footer-col h4 { font-size: 13px; color: var(--white); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 20px; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .footer-col ul a { font-size: 14px; color: var(--muted); text-decoration: none; transition: color 0.3s; }
+  .footer-col ul a:hover { color: var(--gold); }
+  .footer-bottom {
+    border-top: 1px solid var(--border); padding-top: 28px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-bottom p { font-size: 13px; color: var(--muted); }
+
+  /* ─── DIVIDER ─── */
+  .gold-line { width: 60px; height: 2px; background: var(--gold); margin: 24px 0; }
+
+  /* ─── FORM ─── */
+  .contact-section { background: var(--deep); }
+  .contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+
+  .form-grid { display: flex; flex-direction: column; gap: 20px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .field { display: flex; flex-direction: column; gap: 8px; }
+  label { font-size: 12px; color: var(--gold); letter-spacing: 1px; text-transform: uppercase; }
+  input, select, textarea {
+    background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+    border-radius: 4px; padding: 14px 16px;
+    color: var(--ivory); font-family: 'DM Sans', sans-serif;
+    font-size: 14px; transition: border-color 0.3s;
+    -webkit-appearance: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none; border-color: var(--gold);
+  }
+  textarea { resize: vertical; min-height: 120px; }
+  select option { background: var(--deep); }
+
+  .contact-info { padding-top: 10px; }
+  .contact-item { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 32px; }
+  .contact-icon {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: rgba(201,168,76,0.1); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .contact-detail h5 { font-size: 14px; color: var(--white); margin-bottom: 4px; }
+  .contact-detail p { font-size: 13px; color: var(--muted); }
+
+  /* animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-content { animation: fadeUp 0.9s ease both; }
+  .hero-card { animation: fadeUp 0.9s ease 0.2s both; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Vinci<span>Debt</span></div>
+  <ul class="nav-links">
+    <li><a href="#diensten">Diensten</a></li>
+    <li><a href="#hoe">Hoe het werkt</a></li>
+    <li><a href="#team">Ons Team</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Gratis Consult</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid">
+    <div class="hero-content">
+      <div class="hero-badge">Vertrouwd door 4.800+ cliënten</div>
+      <h1>Schulden Oplossen,<br><em>Toekomst Herstellen</em></h1>
+      <p class="hero-sub">VinciDebt beheert en regelt uw schulden met een dedicated professioneel team van meer dan 1.300 specialisten. Transparant, betrouwbaar en resultaatgericht.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Start Vandaag</a>
+        <a href="#hoe" class="btn-ghost">Hoe het werkt</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="stat-grid">
+        <div class="stat">
+          <div class="stat-num">€2.4B</div>
+          <div class="stat-label">Schulden Geregeld</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">1.300+</div>
+          <div class="stat-label">Managers</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">97%</div>
+          <div class="stat-label">Succesrate</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">12 jr</div>
+          <div class="stat-label">Ervaring</div>
+        </div>
+      </div>
+      <div class="team-row">
+        <div class="avatars">
+          <div class="avatar">R</div>
+          <div class="avatar">A</div>
+          <div class="avatar">S</div>
+          <div class="avatar">P</div>
+          <div class="avatar">+</div>
+        </div>
+        <div class="team-text">
+          <strong>Ons Indiase Expert Team</strong>
+          1.300+ gecertificeerde schuld-managers 24/7 beschikbaar
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOE HET WERKT -->
+<section class="how" id="hoe">
+  <div class="container">
+    <div class="section-label">Werkwijze</div>
+    <h2>Vier stappen naar<br><em>financiële vrijheid</em></h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-title">Gratis Analyse</div>
+        <div class="step-desc">Wij brengen uw volledige schuldsituatie in kaart. Geen verborgen kosten, geen verplichtingen. Een specialist belt u binnen 24 uur.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-title">Persoonlijk Plan</div>
+        <div class="step-desc">Uw toegewezen case-manager stelt een op maat gemaakt schuldsaneringsplan op, afgestemd op uw inkomen en situatie.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-title">Onderhandelen</div>
+        <div class="step-desc">Ons team neemt contact op met alle schuldeisers en onderhandelt voor u over betere voorwaarden, kortingen en betalingsregelingen.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-title">Bijhouden & Afsluiten</div>
+        <div class="step-desc">Via uw persoonlijk dashboard volgt u elke betaling live. Wij bewaken het proces tot uw laatste schuld is voldaan.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIENSTEN -->
+<section class="diensten" id="diensten">
+  <div class="container">
+    <div class="diensten-header">
+      <div>
+        <div class="section-label">Diensten</div>
+        <h2>Alles wat u nodig heeft<br>voor <em>schuldherstel</em></h2>
+      </div>
+      <p class="section-intro">Van persoonlijke schulden tot zakelijke vorderingen — VinciDebt dekt het volledig.</p>
+    </div>
+    <div class="dienst-grid">
+      <div class="dienst-card">
+        <div class="dienst-icon">📋</div>
+        <div class="dienst-title">Schuldinventarisatie</div>
+        <div class="dienst-desc">Volledige registratie en overzicht van al uw schulden. Wij maken één helder dossier met alle crediteuren, bedragen en deadlines.</div>
+      </div>
+      <div class="dienst-card">
+        <div class="dienst-icon">🤝</div>
+        <div class="dienst-title">Schuldhulpverlening</div>
+        <div class="dienst-desc">Persoonlijke begeleiding door gecertificeerde schuldhulpverleners. Wij staan naast u en regelen het contact met schuldeisers.</div>
+      </div>
+      <div class="dienst-card">
+        <div class="dienst-icon">◆</div>
+        <div class="dienst-title">Zakelijk Debiteurenbeheer</div>
+        <div class="dienst-desc">Voor ondernemers die uitstaande vorderingen hebben. Ons team incasseert professioneel en behoudt de zakelijke relatie.</div>
+      </div>
+      <div class="dienst-card">
+        <div class="dienst-icon">📊</div>
+        <div class="dienst-title">Live Dashboard</div>
+        <div class="dienst-desc">Realtime inzicht in uw schuldsanering. Zie exact welke schulden zijn voldaan, hoeveel er openstaat en wat de volgende stap is.</div>
+      </div>
+      <div class="dienst-card">
+        <div class="dienst-icon">⚖️</div>
+        <div class="dienst-title">Juridische Ondersteuning</div>
+        <div class="dienst-desc">Bij complexe dossiers schakelen wij onze juridische partners in. Bescherming tegen deurwaarders en gerechtelijke procedures.</div>
+      </div>
+      <div class="dienst-card">
+        <div class="dienst-icon">🧭</div>
+        <div class="dienst-title">Nazorg & Preventie</div>
+        <div class="dienst-desc">Na afronding begeleidt VinciDebt u bij het opbouwen van financiële stabiliteit. Zodat u nooit meer in dezelfde situatie belandt.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team-section" id="team">
+  <div class="container">
+    <div class="team-layout">
+      <div>
+        <div class="section-label">Ons Team</div>
+        <h2>1.300+ Experts<br>in <em>India</em></h2>
+        <div class="gold-line"></div>
+        <p class="section-intro">VinciDebt beschikt over een groot, professioneel managementteam gevestigd in India. Onze specialisten zijn 24/7 actief en beheren honderden dossiers parallel — met persoonlijke aandacht voor elk geval.</p>
+        <div class="team-stats">
+          <div class="ts"><div class="ts-num">1.300+</div><div class="ts-label">Managers</div></div>
+          <div class="ts"><div class="ts-num">24/7</div><div class="ts-label">Beschikbaar</div></div>
+          <div class="ts"><div class="ts-num">18</div><div class="ts-label">Talen</div></div>
+          <div class="ts"><div class="ts-num">100%</div><div class="ts-label">Gecertificeerd</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="team-visual" id="teamVisual"></div>
+        <p style="font-size:12px;color:var(--muted);margin-top:16px;text-align:center;letter-spacing:1px;">Elk bolletje = één van onze 1.300+ schuld-managers</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="container">
+    <div class="section-label">Ervaringen</div>
+    <h2>Wat onze cliënten<br><em>zeggen</em></h2>
+    <div class="testi-grid">
+      <div class="testi">
+        <div class="stars">★★★★★</div>
+        <div class="testi-text">"Binnen 6 maanden was mijn schuld van €28.000 geregeld. Het team hield me elke stap op de hoogte. Echt een levensredder."</div>
+        <div class="testi-author">
+          <div class="testi-avatar">M</div>
+          <div><div class="testi-name">Mark V.</div><div class="testi-loc">Amsterdam, NL</div></div>
+        </div>
+      </div>
+      <div class="testi">
+        <div class="stars">★★★★★</div>
+        <div class="testi-text">"Professioneel, snel en transparant. Mijn case-manager was altijd bereikbaar en legde alles duidelijk uit. Aanrader!"</div>
+        <div class="testi-author">
+          <div class="testi-avatar">L</div>
+          <div><div class="testi-name">Laura B.</div><div class="testi-loc">Rotterdam, NL</div></div>
+        </div>
+      </div>
+      <div class="testi">
+        <div class="stars">★★★★★</div>
+        <div class="testi-text">"Als ondernemer dacht ik dat mijn schulden onoplosbaar waren. VinciDebt regelde alles netjes met mijn crediteuren."</div>
+        <div class="testi-author">
+          <div class="testi-avatar">J</div>
+          <div><div class="testi-name">Jeroen K.</div><div class="testi-loc">Utrecht, NL</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="contact-layout">
+      <div>
+        <div class="section-label">Contact</div>
+        <h2>Neem vandaag<br><em>de eerste stap</em></h2>
+        <div class="gold-line"></div>
+        <p class="section-intro" style="margin-bottom:44px;">Vul het formulier in en een van onze managers neemt binnen 24 uur contact met u op voor een gratis en vrijblijvend gesprek.</p>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div class="contact-detail"><h5>Telefoon</h5><p>+31 (0)20 123 4567</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div class="contact-detail"><h5>E-mail</h5><p>info@vincidebt.nl</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <div class="contact-detail"><h5>Bereikbaarheid</h5><p>Ma–Zo, 08:00–22:00 (NL tijd)</p></div>
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="form-row">
+          <div class="field"><label>Voornaam</label><input type="text" placeholder="Jan"></div>
+          <div class="field"><label>Achternaam</label><input type="text" placeholder="Jansen"></div>
+        </div>
+        <div class="field"><label>E-mailadres</label><input type="email" placeholder="jan@voorbeeld.nl"></div>
+        <div class="field"><label>Telefoonnummer</label><input type="tel" placeholder="+31 6 12345678"></div>
+        <div class="field">
+          <label>Geschat schuldbedrag</label>
+          <select>
+            <option value="">Selecteer een bedrag</option>
+            <option>Minder dan €5.000</option>
+            <option>€5.000 – €15.000</option>
+            <option>€15.000 – €50.000</option>
+            <option>€50.000 – €100.000</option>
+            <option>Meer dan €100.000</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Uw situatie (optioneel)</label>
+          <textarea placeholder="Beschrijf kort uw schuldsituatie…"></textarea>
+        </div>
+        <button class="btn-primary" style="width:100%;padding:17px;font-size:15px;">Gratis Consult Aanvragen →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-section">
+  <div class="container">
+    <div class="section-label">Klaar?</div>
+    <h2>Begin vandaag met een<br><em>schuldenvrije toekomst</em></h2>
+    <p>Geen verborgen kosten. Geen verplichtingen. Alleen professionele hulp van ons team van meer dan 1.300 experts.</p>
+    <div class="cta-actions">
+      <a href="#contact" class="btn-primary">Start Gratis Analyse</a>
+      <a href="tel:+31201234567" class="btn-ghost">Bel ons direct</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">Vinci<span>Debt</span></div>
+      <p>Professioneel schuldbeheer met een team van meer dan 1.300 gecertificeerde managers. Uw schulden in goede handen.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Diensten</h4>
+      <ul>
+        <li><a href="#">Schuldinventarisatie</a></li>
+        <li><a href="#">Schuldhulpverlening</a></li>
+        <li><a href="#">Debiteurenbeheer</a></li>
+        <li><a href="#">Juridische hulp</a></li>
+        <li><a href="#">Nazorg</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Bedrijf</h4>
+      <ul>
+        <li><a href="#">Over ons</a></li>
+        <li><a href="#">Ons team</a></li>
+        <li><a href="#">Resultaten</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Vacatures</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Privacy</a></li>
+        <li><a href="#">Voorwaarden</a></li>
+        <li><a href="#">KvK registratie</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 VinciDebt B.V. — KvK: 84721936 — Alle rechten voorbehouden.</p>
+    <p style="color:var(--gold);font-size:13px;">Gecertificeerd · Betrouwbaar · Resultaatgericht</p>
+  </div>
+</footer>
+
+<script>
+  // Generate team dots
+  const tv = document.getElementById('teamVisual');
+  const names = ['R','A','S','P','D','V','K','M','N','J','L','T','G','H','B','C','F','Q','U','W','X','Y','Z','E','I','O'];
+  for (let i = 0; i < 72; i++) {
+    const d = document.createElement('div');
+    d.className = 'member-dot' + (Math.random() > 0.6 ? ' active' : '');
+    d.textContent = names[Math.floor(Math.random() * names.length)];
+    d.style.animationDelay = (i * 0.02) + 's';
+    tv.appendChild(d);
+  }
+
+  // Random flicker of team dots
+  setInterval(() => {
+    const dots = document.querySelectorAll('.member-dot');
+    const idx = Math.floor(Math.random() * dots.length);
+    dots[idx].classList.toggle('active');
+  }, 600);
+
+  // Nav scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    nav.style.background = window.scrollY > 50
+      ? 'rgba(10,22,40,0.97)'
+      : 'rgba(10,22,40,0.85)';
+  });
+</script>
+</body>
+</html>

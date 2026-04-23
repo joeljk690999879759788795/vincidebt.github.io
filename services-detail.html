@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diensten – VinciDebt</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="logo">
+    <img src="vincidebt logo.jpeg" alt="VinciDebt Logo" style="height: 32px; width: auto;">
+    <span>Vinci</span><span style="color: var(--gold);">Debt</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html#diensten">Diensten</a></li>
+    <li><a href="index.html#hoe">Hoe het werkt</a></li>
+    <li><a href="index.html#team">Ons Team</a></li>
+    <li><a href="pricing.html">Prijzen</a></li>
+  </ul>
+  <div class="nav-buttons">
+    <a href="chatbot.html" class="nav-link-btn">✉ AI Support</a>
+    <a href="login.html" class="nav-link-btn">Inloggen</a>
+    <a href="register.html" class="nav-cta">Gratis Consult</a>
+  </div>
+</nav>
+
+<!-- SERVICE DETAIL -->
+<section style="padding-top: 140px; background: #FFFFFF; min-height: 100vh;">
+  <div class="container">
+    <div id="serviceContent"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">Vinci<span>Debt</span></div>
+      <p>Professioneel schuldbeheer met een team van meer dan 1.300 gecertificeerde managers.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Diensten</h4>
+      <ul>
+        <li><a href="index.html#diensten">Alle Diensten</a></li>
+        <li><a href="pricing.html">Prijzen</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Bedrijf</h4>
+      <ul>
+        <li><a href="index.html#team">Ons team</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="contact-help.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 VinciDebt B.V. — KvK: 84721936</p>
+    <p style="color:var(--gold);font-size:13px;">Gecertificeerd · Betrouwbaar · Resultaatgericht</p>
+  </div>
+</footer>
+
+<script>
+  const services = {
+    1: {
+      title: 'Schuldinventarisatie',
+      icon: '📋',
+      shortDesc: 'Volledige registratie en overzicht van al uw schulden.',
+      fullDesc: 'Een grondige schuldinventarisatie is de basis van elke succesvolle schuldsanering. Ons team brengt al uw schulden in kaart, registreert ze, en maakt een helder overzicht.',
+      benefits: [
+        'Volledig overzicht van alle schulden',
+        'Registratie van schuldeisers en bedragen',
+        'Prioritering van schulden naar urgentie',
+        'Identificatie van mogelijke reducties',
+        'Duidelijk rapport met alle details'
+      ],
+      process: [
+        'Intake-gesprek via telefoon of video',
+        'Verzameling van alle schulddocumenten',
+        'Registratie in ons systeem',
+        'Analyse van schuldsituatie',
+        'Rapport en aanbevelingen'
+      ],
+      pricing: '€49/maand (Basis plan)',
+      timeline: '3-5 werkdagen'
+    },
+    2: {
+      title: 'Schuldhulpverlening',
+      icon: '🤝',
+      shortDesc: 'Persoonlijke begeleiding door gecertificeerde schuldhulpverleners.',
+      fullDesc: 'Schuldhulpverlening gaat verder dan alleen registratie. Ons team begeleidt u persoonlijk door het hele proces, staat naast u, en regelt direct contact met schuldeisers.',
+      benefits: [
+        'Persoonlijke case-manager toegewezen',
+        'Wekelijkse of maandelijkse contactmomenten',
+        'Begeleiding bij budgetplanning',
+        'Emotionele ondersteuning en advies',
+        'Onmiddellijke hulp bij problemen'
+      ],
+      process: [
+        'Toewijzing van persoonlijke case-manager',
+        'Initieel uitgebreid consult',
+        'Maandelijkse voortgangscheck-ups',
+        'Directe communicatie met schuldeisers',
+        'Regelmatige rapportage'
+      ],
+      pricing: '€149/maand (Premium plan)',
+      timeline: 'Lopend proces'
+    },
+    3: {
+      title: 'Zakelijk Debiteurenbeheer',
+      icon: '◆',
+      shortDesc: 'Voor ondernemers met uitstaande vorderingen.',
+      fullDesc: 'Voor bedrijven en ondernemers met openstaande vorderingen. Wij incasseren professioneel en discreet, zonder uw zakelijke relaties te beschadigen.',
+      benefits: [
+        'Professionele incassering van vorderingen',
+        'Behoud van zakelijke relaties',
+        'Rechtmatige en ethische procedures',
+        'Regelmatige rapportage van voortgang',
+        'Juridische ondersteuning bij nodig'
+      ],
+      process: [
+        'Analyse van debiteuren',
+        'Contactopname voor betaling',
+        'Opstellen van betalingsplannen',
+        'Escalatie indien nodig',
+        'Juridische stappen indien waardig'
+      ],
+      pricing: '€199/maand (Business plan)',
+      timeline: 'Afhankelijk van debiteuren'
+    },
+    4: {
+      title: 'Live Dashboard',
+      icon: '📊',
+      shortDesc: 'Realtime inzicht in uw schuldsanering.',
+      fullDesc: 'Ons Live Dashboard geeft u 24/7 inzicht in uw schuldsaneringsproces. Volg elke betaling, zie de voortgang, en blijf altijd op de hoogte.',
+      benefits: [
+        'Realtime schuldbedrag-updates',
+        'Betalingshistoriek en planning',
+        'Voortgangsindicatoren',
+        'Communicatiehistorie',
+        'Downloadbare rapporten'
+      ],
+      process: [
+        'Inloggen op dashboard',
+        'Overzicht van huidige schulden',
+        'Bekijk alle betalingen',
+        'Monitor voortgang naar aflossing',
+        'Ontvang meldingen'
+      ],
+      pricing: 'Inbegrepen in Premium en Enterprise',
+      timeline: 'Direct beschikbaar na registratie'
+    },
+    5: {
+      title: 'Juridische Ondersteuning',
+      icon: '⚖️',
+      shortDesc: 'Bij complexe dossiers juridische partners.',
+      fullDesc: 'Bij ingewikkelde schuldsituaties, deurwaarders of juridische procedures schakelen wij onze juridische partners in. U bent volledig beschermd.',
+      benefits: [
+        'Juridische advies en representatie',
+        'Bescherming tegen deurwaarders',
+        'Beroep tegen gerechtelijke procedures',
+        'Onderhandeling met juridische teams',
+        'Schuldkwijtschelding onder bepaalde voorwaarden'
+      ],
+      process: [
+        'Intake met juridisch specialist',
+        'Analyse van juridische positie',
+        'Opstellen van verweer/beroep',
+        'Representatie in procedures',
+        'Onderhandeling met tegenpartij'
+      ],
+      pricing: '€50/maand extra (optioneel)',
+      timeline: '2-3 weken intake'
+    },
+    6: {
+      title: 'Nazorg & Preventie',
+      icon: '🧭',
+      shortDesc: 'Na afronding begeleiding naar financiële stabiliteit.',
+      fullDesc: 'Na afronding van uw schuldsanering begeleidt VinciDebt u bij het opbouwen van financiële stabiliteit. Zodat u nooit meer in dezelfde situatie belandt.',
+      benefits: [
+        'Begeleiding naar financiële gezondheid',
+        'Budgetplanning en spaarstrategieën',
+        'Creditscoresverbetering',
+        'Voorkoming van schuldenval',
+        'Levenslang advies beschikbaar'
+      ],
+      process: [
+        'Evaluatie na aflossing',
+        'Opbouwen spaarfonds',
+        'Financieel trainingsprogramma',
+        'Regelmatige controles',
+        'Preventieve adviezen'
+      ],
+      pricing: '€49/maand (Nazorg plan)',
+      timeline: 'Start na aflossing schulden'
+    }
+  };
+
+  // Get service from URL
+  const params = new URLSearchParams(window.location.search);
+  const serviceId = params.get('service') || '1';
+  const service = services[serviceId];
+
+  if (service) {
+    document.getElementById('serviceContent').innerHTML = `
+      <a href="index.html#diensten" style="color: var(--muted); text-decoration: none; font-size: 13px;">← Terug naar diensten</a>
+
+      <div style="margin-top: 44px;">
+        <div style="font-size: 64px; margin-bottom: 24px;">${service.icon}</div>
+        <div class="section-label">${service.shortDesc}</div>
+        <h1 style="font-size: 56px; margin-bottom: 28px;">${service.title}</h1>
+        <div class="gold-line" style="margin-bottom: 28px;"></div>
+        <p style="font-size: 18px; color: var(--muted); line-height: 1.8; max-width: 700px; margin-bottom: 44px;">${service.fullDesc}</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 56px; margin-top: 56px;">
+        <!-- VOORDELEN -->
+        <div>
+          <h3 style="margin-bottom: 24px;">Voordelen</h3>
+          <ul style="list-style: none;">
+            ${service.benefits.map(b => `
+              <li style="padding: 12px 0; border-bottom: 1px solid var(--border); display: flex; gap: 12px;">
+                <span style="color: var(--gold); flex-shrink: 0;">✓</span>
+                <span style="color: var(--ivory);">${b}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+
+        <!-- PROCES -->
+        <div>
+          <h3 style="margin-bottom: 24px;">Hoe het werkt</h3>
+          <ol style="list-style: none; counter-reset: step; padding: 0;">
+            ${service.process.map(p => `
+              <li style="margin-bottom: 20px; padding-left: 32px; position: relative;">
+                <div style="position: absolute; left: 0; top: 0; width: 28px; height: 28px; background: rgba(201,168,76,0.2); border: 1px solid var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 12px; font-weight: 600;">
+                  ${service.process.indexOf(p) + 1}
+                </div>
+                <span style="color: var(--ivory);">${p}</span>
+              </li>
+            `).join('')}
+          </ol>
+        </div>
+      </div>
+
+      <!-- INFORMATIE KAARTEN -->
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 56px;">
+        <div style="background: rgba(201,168,76,0.08); border: 1px solid rgba(201,168,76,0.2); border-radius: 8px; padding: 28px;">
+          <div style="font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;">Prijs</div>
+          <div style="font-size: 20px; color: var(--white); font-weight: 600;">${service.pricing}</div>
+        </div>
+
+        <div style="background: rgba(201,168,76,0.08); border: 1px solid rgba(201,168,76,0.2); border-radius: 8px; padding: 28px;">
+          <div style="font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;">Doorlooptijd</div>
+          <div style="font-size: 20px; color: var(--white); font-weight: 600;">${service.timeline}</div>
+        </div>
+
+        <div style="background: rgba(201,168,76,0.08); border: 1px solid rgba(201,168,76,0.2); border-radius: 8px; padding: 28px;">
+          <div style="font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;">Geschiktheid</div>
+          <div style="font-size: 20px; color: var(--white); font-weight: 600;">Voor iedereen</div>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div style="background: linear-gradient(135deg, #0D1F3C 0%, #0A1628 100%); border: 1px solid var(--border); border-radius: 8px; padding: 56px; text-align: center; margin-top: 56px;">
+        <h3 style="margin-bottom: 12px;">Klaar om te beginnen?</h3>
+        <p style="color: var(--muted); margin-bottom: 28px;">Neem contact met ons op voor een gratis consult.</p>
+        <div style="display: flex; gap: 16px; justify-content: center;">
+          <a href="register.html" class="btn-primary">Gratis Account</a>
+          <a href="index.html#contact" class="btn-ghost">Contact</a>
+        </div>
+      </div>
+    `;
+  }
+</script>
+
+</body>
+</html>

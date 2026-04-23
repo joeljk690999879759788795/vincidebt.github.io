@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registreren – VinciDebt</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="light-section">
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="logo">
+    <img src="vincidebt logo.jpeg" alt="VinciDebt Logo" style="height: 32px; width: auto;">
+    <span>Vinci</span><span style="color: var(--gold);">Debt</span>
+  </a>
+  <div class="nav-buttons">
+    <a href="chatbot.html" class="nav-link-btn">✉ AI Support</a>
+    <a href="login.html" class="nav-cta">Inloggen</a>
+  </div>
+</nav>
+
+<!-- REGISTER SECTION -->
+<div class="auth-container">
+  <div class="auth-card">
+    <div class="auth-header">
+      <div class="auth-logo">
+        <img src="vincidebt logo.jpeg" alt="VinciDebt Logo" style="height: 32px; width: auto;">
+        <span>Vinci</span><span>Debt</span>
+      </div>
+      <h2 class="auth-title">Gratis Account</h2>
+      <p class="auth-subtitle">Start vandaag met uw schuldsanering</p>
+    </div>
+
+    <form class="auth-form" id="registerForm">
+      <div class="form-row">
+        <div class="field">
+          <label for="firstName">Voornaam</label>
+          <input type="text" id="firstName" placeholder="Jan" required>
+        </div>
+        <div class="field">
+          <label for="lastName">Achternaam</label>
+          <input type="text" id="lastName" placeholder="Jansen" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="registerEmail">E-mailadres</label>
+        <input type="email" id="registerEmail" placeholder="info@voorbeeld.nl" required>
+      </div>
+
+      <div class="field">
+        <label for="phone">Telefoonnummer</label>
+        <input type="tel" id="phone" placeholder="+31 6 12345678" required>
+      </div>
+
+      <div class="field">
+        <label for="debtAmount">Geschat schuldbedrag</label>
+        <select id="debtAmount" required>
+          <option value="">Selecteer een bedrag</option>
+          <option value="<5000">Minder dan €5.000</option>
+          <option value="5000-15000">€5.000 – €15.000</option>
+          <option value="15000-50000">€15.000 – €50.000</option>
+          <option value="50000-100000">€50.000 – €100.000</option>
+          <option value=">100000">Meer dan €100.000</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="registerPassword">Wachtwoord</label>
+        <input type="password" id="registerPassword" placeholder="Min. 8 karakters" required>
+      </div>
+
+      <div class="field">
+        <label for="confirmPassword">Wachtwoord bevestigen</label>
+        <input type="password" id="confirmPassword" placeholder="Bevestig wachtwoord" required>
+      </div>
+
+      <div class="alert alert-error" id="errorMessage" style="display:none;"></div>
+      <div class="alert alert-success" id="successMessage" style="display:none;"></div>
+
+      <button type="submit" class="btn-primary" style="width: 100%; padding: 15px; font-size: 15px;">Account Aanmaken</button>
+    </form>
+
+    <div class="form-link" style="margin-top: 28px;">
+      Heeft u al een account? <a href="login.html">Meld u aan</a>
+    </div>
+
+    <div class="alert" style="margin-top: 28px; background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.3);">
+      <strong>✓ Gratis consult</strong><br>
+      Uw eerste consult is volledig gratis en zonder verplichtingen.
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+  document.getElementById('registerForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const firstName = document.getElementById('firstName').value;
+    const lastName = document.getElementById('lastName').value;
+    const email = document.getElementById('registerEmail').value;
+    const phone = document.getElementById('phone').value;
+    const debtAmount = document.getElementById('debtAmount').value;
+    const password = document.getElementById('registerPassword').value;
+    const confirmPassword = document.getElementById('confirmPassword').value;
+    
+    const errorDiv = document.getElementById('errorMessage');
+    const successDiv = document.getElementById('successMessage');
+    
+    errorDiv.style.display = 'none';
+    successDiv.style.display = 'none';
+
+    // Validation
+    if (password.length < 8) {
+      errorDiv.textContent = 'Wachtwoord moet minimaal 8 karakters lang zijn.';
+      errorDiv.style.display = 'block';
+      return;
+    }
+
+    if (password !== confirmPassword) {
+      errorDiv.textContent = 'Wachtwoorden komen niet overeen.';
+      errorDiv.style.display = 'block';
+      return;
+    }
+
+    // Save user
+    const userData = {
+      firstName,
+      lastName,
+      email,
+      phone,
+      debtAmount,
+      createdAt: new Date().toISOString(),
+      status: 'pending'
+    };
+
+    localStorage.setItem('user', JSON.stringify({
+      email: email,
+      name: firstName + ' ' + lastName,
+      avatar: firstName.charAt(0),
+      phone,
+      debtAmount
+    }));
+
+    // Send welcome email
+    sendEmailNotification({
+      to: email,
+      subject: 'Welkom bij VinciDebt - Account Geactiveerd',
+      message: `Hallo ${firstName},\n\nBedankt voor uw registratie. Uw account is geactiveerd en u bent ingelogd.\n\nEen van onze schuldbeheer-specialisten neemt binnen 24 uur contact met u op om uw situatie te bespreken.\n\nTel: +31 (0)20 123 4567\nE-mail: info@vincidebt.nl\n\nMet vriendelijke groet,\nVinciDebt Team`
+    });
+
+    successDiv.innerHTML = '✓ Account succesvol aangemaakt! U wordt doorgestuurd naar uw dashboard...';
+    successDiv.style.display = 'block';
+
+    // Redirect after 2 seconds
+    setTimeout(() => {
+      localStorage.setItem('user', JSON.stringify({
+        email: email,
+        name: firstName + ' ' + lastName,
+        avatar: firstName.charAt(0)
+      }));
+      window.location.href = 'dashboard.html';
+    }, 2000);
+  });
+
+  function sendEmailNotification(data) {
+    console.log('📧 E-mail verzonden:', data);
+    // Simulate email
+    const notification = createNotification({
+      title: 'E-mail verzonden',
+      message: `Welkomstbericht verzonden naar: ${data.to}`,
+      type: 'success'
+    });
+  }
+
+  function createNotification(data) {
+    const notif = document.createElement('div');
+    notif.className = `notification ${data.type}`;
+    notif.innerHTML = `<strong>${data.title}:</strong> ${data.message}`;
+    document.body.appendChild(notif);
+    
+    setTimeout(() => notif.remove(), 5000);
+    return notif;
+  }
+</script>
+
+</body>
+</html>

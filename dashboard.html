@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard – VinciDebt</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="light-section">
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="logo">
+    <img src="vincidebt logo.jpeg" alt="VinciDebt Logo" style="height: 32px; width: auto;">
+    <span>Vinci</span><span style="color: var(--gold);">Debt</span>
+  </a>
+  <ul class="nav-links" style="margin-left: 60px;">
+    <li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="#debts">Mijn Schulden</a></li>
+    <li><a href="#progress">Voortgang</a></li>
+    <li><a href="#documents">Documenten</a></li>
+  </ul>
+  <div class="nav-buttons">
+    <a href="profile.html" class="nav-link-btn">Profiel</a>
+    <a href="#" onclick="logout()" class="btn-danger" style="padding: 8px 16px; font-size: 12px;">Uitloggen</a>
+  </div>
+</nav>
+
+<!-- DASHBOARD LAYOUT -->
+<div class="dashboard-wrapper">
+  <!-- SIDEBAR -->
+  <aside class="dashboard-sidebar">
+  <div style="text-align: center; margin-bottom: 24px;">
+      <img src="vincidebt logo.jpeg" alt="VinciDebt Logo" style="height: 28px; width: auto;" class="logo-float">
+    </div>
+  <ul class="sidebar-menu">
+      <li class="sidebar-menu-item">
+        <a href="dashboard.html" class="active animate delay-1">📊 Dashboard</a>
+      </li>
+      <li class="sidebar-menu-item">
+        <a href="#debts">💳 Mijn Schulden</a>
+      </li>
+      <li class="sidebar-menu-item">
+        <a href="#progress">📈 Voortgang</a>
+      </li>
+      <li class="sidebar-menu-item">
+        <a href="#payments">💰 Betalingen</a>
+      </li>
+      <li class="sidebar-menu-item">
+        <a href="#documents">📄 Documenten</a>
+      </li>
+      <li class="sidebar-menu-item">
+        <a href="#messages">💬 Berichten</a>
+      </li>
+      <li class="sidebar-menu-item">
+        <a href="profile.html">👤 Profiel</a>
+      </li>
+    </ul>
+
+    <div style="border-top: 1px solid var(--border); padding-top: 24px; margin-top: 24px;">
+      <h5 style="font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px;">Support</h5>
+      <a href="#" style="display: block; font-size: 13px; color: var(--muted); text-decoration: none; margin-bottom: 8px;">📞 Bel ons</a>
+      <a href="#" style="display: block; font-size: 13px; color: var(--muted); text-decoration: none;">💬 Live Chat</a>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="dashboard-main">
+    <!-- HEADER -->
+    <div class="dashboard-header">
+      <div>
+        <h1 class="dashboard-title">Welkom, <span id="userName">Jan</span></h1>
+        <p style="color: var(--muted); margin-top: 4px;">Hier is uw schuldsaneringsoverzicht</p>
+      </div>
+      <div class="user-menu">
+        <div>
+          <p style="font-size: 12px; color: var(--muted);" id="userEmail">info@voorbeeld.nl</p>
+          <p style="font-size: 14px; color: var(--white); font-weight: 500;" id="userPhone">+31 6 12345678</p>
+        </div>
+        <div class="user-avatar" id="userAvatar">J</div>
+      </div>
+    </div>
+
+    <!-- ALERTS -->
+    <div id="alertContainer"></div>
+
+    <!-- STAT CARDS -->
+    <div class="dashboard-cards">
+      <div class="dashboard-card animate delay-1">
+        <div class="card-label">Totale Schuld</div>
+        <div class="card-value" id="totalDebt">€28.500</div>
+        <div class="card-progress">
+          <div class="progress-bar" style="width: 68%;"></div>
+        </div>
+        <div class="card-subtext">68% van origineel bedrag afbetaald</div>
+      </div>
+
+      <div class="dashboard-card">
+        <div class="card-label">Nog Uit Te Betalen</div>
+        <div class="card-value" id="remaining">€9.000</div>
+        <div class="card-subtext">4 schuldeisers actief</div>
+      </div>
+
+      <div class="dashboard-card">
+        <div class="card-label">Deze Maand</div>
+        <div class="card-value" id="monthlyAmount">€450</div>
+        <div class="card-subtext">Volgende betaling: 15 April</div>
+      </div>
+
+      <div class="dashboard-card">
+        <div class="card-label">Voortgang</div>
+        <div class="card-value" id="progress">32 mnd</div>
+        <div class="card-subtext">Geschatte aflossing</div>
+      </div>
+    </div>
+
+    <!-- RECENT ACTIVITY -->
+    <div style="margin-bottom: 44px;">
+      <h3 style="font-size: 20px; margin-bottom: 16px;">Recente Betalingen</h3>
+      <div class="dashboard-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Schuldeiser</th>
+              <th>Bedrag</th>
+              <th>Status</th>
+              <th>Datum</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Rabobank</td>
+              <td>€450</td>
+              <td><span class="status-badge status-completed">✓ Afbetaald</span></td>
+              <td>15 april 2026</td>
+            </tr>
+            <tr>
+              <td>Energiebedrijf</td>
+              <td>€250</td>
+              <td><span class="status-badge status-completed">✓ Afbetaald</span></td>
+              <td>10 april 2026</td>
+            </tr>
+            <tr>
+              <td>Ziekenhuisrekening</td>
+              <td>€1.200</td>
+              <td><span class="status-badge status-processing">⏳ In Behandeling</span></td>
+              <td>5 april 2026</td>
+            </tr>
+            <tr>
+              <td>ING Bank</td>
+              <td>€800</td>
+              <td><span class="status-badge status-pending">⌛ Wacht</span></td>
+              <td>1 april 2026</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- QUICK ACTIONS -->
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;">
+      <button class="btn-secondary" onclick="openModal('addDebt')">+ Schuld Toevoegen</button>
+      <button class="btn-secondary" onclick="openModal('makePayment')">💳 Betaling Doen</button>
+      <button class="btn-secondary" onclick="openModal('viewDocuments')">📄 Documenten</button>
+    </div>
+
+  </main>
+</div>
+
+<!-- MODAL: ADD DEBT -->
+<div id="addDebtModal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 class="modal-title">Schuld Toevoegen</h3>
+      <button class="modal-close" onclick="closeModal('addDebt')">×</button>
+    </div>
+    <form onsubmit="addDebt(event)">
+      <div class="field">
+        <label>Schuldeiser</label>
+        <input type="text" placeholder="Naam van schuldeiser" required>
+      </div>
+      <div class="field">
+        <label>Bedrag</label>
+        <input type="number" placeholder="€" step="0.01" required>
+      </div>
+      <div class="field">
+        <label>Categorie</label>
+        <select required>
+          <option>Bank/Lening</option>
+          <option>Ziekenhuis</option>
+          <option>Kredietkaart</option>
+          <option>Energie</option>
+          <option>Overige</option>
+        </select>
+      </div>
+      <button type="submit" class="btn-primary" style="width: 100%;">Toevoegen</button>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL: MAKE PAYMENT -->
+<div id="makePaymentModal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 class="modal-title">Betaling Doen</h3>
+      <button class="modal-close" onclick="closeModal('makePayment')">×</button>
+    </div>
+    <form onsubmit="makePayment(event)">
+      <div class="field">
+        <label>Schuldeiser</label>
+        <select required>
+          <option>Rabobank</option>
+          <option>ING Bank</option>
+          <option>Ziekenhuisrekening</option>
+          <option>Energiebedrijf</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Bedrag</label>
+        <input type="number" placeholder="€" step="0.01" required>
+      </div>
+      <div class="field">
+        <label>Betaalmethode</label>
+        <select required>
+          <option>Creditcard</option>
+          <option>Bankoverschrijving</option>
+          <option>DirectDebit</option>
+        </select>
+      </div>
+      <button type="submit" class="btn-primary" style="width: 100%;">Betaling Uitvoeren</button>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL: DOCUMENTS -->
+<div id="viewDocumentsModal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 class="modal-title">Mijn Documenten</h3>
+      <button class="modal-close" onclick="closeModal('viewDocuments')">×</button>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+      <a href="#" style="padding: 12px; background: rgba(201,168,76,0.1); border-radius: 4px; color: var(--gold); text-decoration: none;">📄 Schuldsaneringsplan.pdf</a>
+      <a href="#" style="padding: 12px; background: rgba(201,168,76,0.1); border-radius: 4px; color: var(--gold); text-decoration: none;">📋 Overeenkomsten.pdf</a>
+      <a href="#" style="padding: 12px; background: rgba(201,168,76,0.1); border-radius: 4px; color: var(--gold); text-decoration: none;">🧾 Betalingsoverzicht.pdf</a>
+      <a href="#" style="padding: 12px; background: rgba(201,168,76,0.1); border-radius: 4px; color: var(--gold); text-decoration: none;">💬 Correspondentie.zip</a>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+  // Check if user is logged in
+  function checkAuth() {
+    const user = JSON.parse(localStorage.getItem('user'));
+    if (!user) {
+      window.location.href = 'login.html';
+      return;
+    }
+    
+    // Load user data
+    document.getElementById('userName').textContent = user.name.split(' ')[0];
+    document.getElementById('userEmail').textContent = user.email;
+    document.getElementById('userAvatar').textContent = user.avatar || user.name.charAt(0);
+  }
+
+  function logout() {
+    if (confirm('Weet u zeker dat u wilt uitloggen?')) {
+      sendEmailNotification({
+        to: JSON.parse(localStorage.getItem('user')).email,
+        subject: 'Uitlog Bevestiging - VinciDebt',
+        message: 'U bent succesvol uitgelogd van uw VinciDebt account.'
+      });
+      
+      localStorage.removeItem('user');
+      window.location.href = 'index.html';
+    }
+  }
+
+  function openModal(type) {
+    const map = {
+      'addDebt': 'addDebtModal',
+      'makePayment': 'makePaymentModal',
+      'viewDocuments': 'viewDocumentsModal'
+    };
+    document.getElementById(map[type]).classList.add('open');
+  }
+
+  function closeModal(type) {
+    const map = {
+      'addDebt': 'addDebtModal',
+      'makePayment': 'makePaymentModal',
+      'viewDocuments': 'viewDocumentsModal'
+    };
+    document.getElementById(map[type]).classList.remove('open');
+  }
+
+  function addDebt(event) {
+    event.preventDefault();
+    const user = JSON.parse(localStorage.getItem('user'));
+    
+    showNotification({
+      title: 'Schuld Toegevoegd',
+      message: 'Uw schuld is succesvol toegevoegd. U ontvangt een bevestigingsmail.',
+      type: 'success'
+    });
+
+    sendEmailNotification({
+      to: user.email,
+      subject: 'Schuld Toegevoegd - VinciDebt',
+      message: 'Uw nieuwe schuld is geregistreerd en zal worden meegenomen in uw schuldsaneringsplan.'
+    });
+
+    closeModal('addDebt');
+  }
+
+  function makePayment(event) {
+    event.preventDefault();
+    const user = JSON.parse(localStorage.getItem('user'));
+    
+    showNotification({
+      title: 'Betaling Verwerkt',
+      message: 'Uw betaling wordt verwerkt. Dit duurt 1-3 werkdagen.',
+      type: 'success'
+    });
+
+    sendEmailNotification({
+      to: user.email,
+      subject: 'Betalingsbevestiging - VinciDebt',
+      message: 'Uw betaling is ontvangen en in behandeling. U ontvangt een definitieve bevestiging binnen 3 werkdagen.'
+    });
+
+    closeModal('makePayment');
+  }
+
+  function showNotification(data) {
+    const container = document.getElementById('alertContainer');
+    const alert = document.createElement('div');
+    alert.className = `alert ${data.type === 'success' ? 'alert-success' : 'alert-error'}`;
+    alert.innerHTML = `<strong>${data.title}:</strong> ${data.message}`;
+    container.appendChild(alert);
+    
+    setTimeout(() => alert.remove(), 5000);
+  }
+
+  function sendEmailNotification(data) {
+    console.log('📧 E-mail verzonden:', data);
+  }
+
+  // Close modal when clicking outside
+  window.onclick = function(event) {
+    if (event.target.classList.contains('modal')) {
+      event.target.classList.remove('open');
+    }
+  }
+
+  // Initialize
+  checkAuth();
+</script>
+
+</body>
+</html>

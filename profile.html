@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profiel – VinciDebt</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="logo">
+    <img src="vincidebt logo.jpeg" alt="VinciDebt Logo" style="height: 32px; width: auto;">
+    <span>Vinci</span><span style="color: var(--gold);">Debt</span>
+  </a>
+  <div class="nav-buttons">
+    <a href="dashboard.html" class="nav-link-btn">Dashboard</a>
+    <a href="#" onclick="logout()" class="btn-danger" style="padding: 8px 16px; font-size: 12px;">Uitloggen</a>
+  </div>
+</nav>
+
+<!-- PROFILE PAGE -->
+<section class="light-section" style="padding-top: 140px; min-height: 100vh;">
+  <div class="container" style="max-width: 800px;">
+    <div style="display: flex; align-items: center; gap: 24px; margin-bottom: 44px;">
+      <div class="user-avatar" style="width: 80px; height: 80px; font-size: 36px;" id="profileAvatar">J</div>
+      <div>
+        <h1 id="profileName">Jan Jansen</h1>
+        <p style="color: var(--muted);" id="profileEmail">jan@voorbeeld.nl</p>
+        <p style="color: var(--gold); font-size: 13px; text-transform: uppercase; letter-spacing: 1px;">Premium Lid Sinds 2026</p>
+      </div>
+    </div>
+
+    <!-- TABS -->
+    <div style="display: flex; gap: 16px; margin-bottom: 32px; border-bottom: 1px solid var(--border); padding-bottom: 16px;">
+      <button class="tab-btn active" onclick="switchTab('account')">Account</button>
+      <button class="tab-btn" onclick="switchTab('security')">Beveiliging</button>
+      <button class="tab-btn" onclick="switchTab('billing')">Facturering</button>
+      <button class="tab-btn" onclick="switchTab('notifications')">Meldingen</button>
+    </div>
+
+    <!-- TAB: ACCOUNT -->
+    <div id="accountTab" class="tab-content">
+      <h3 style="margin-bottom: 24px;">Account Instellingen</h3>
+      
+      <form onsubmit="updateAccount(event)">
+        <div class="form-row" style="margin-bottom: 20px;">
+          <div class="field">
+            <label>Voornaam</label>
+            <input type="text" id="firstName" value="Jan">
+          </div>
+          <div class="field">
+            <label>Achternaam</label>
+            <input type="text" id="lastName" value="Jansen">
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom: 20px;">
+          <label>E-mailadres</label>
+          <input type="email" id="email" value="jan@voorbeeld.nl">
+        </div>
+
+        <div class="field" style="margin-bottom: 20px;">
+          <label>Telefoonnummer</label>
+          <input type="tel" id="phone" value="+31 6 12345678">
+        </div>
+
+        <div class="field" style="margin-bottom: 20px;">
+          <label>Adres</label>
+          <input type="text" id="address" placeholder="Straatnaam 123" value="Kalverstraat 50">
+        </div>
+
+        <div class="form-row" style="margin-bottom: 20px;">
+          <div class="field">
+            <label>Plaats</label>
+            <input type="text" id="city" placeholder="Amsterdam" value="Amsterdam">
+          </div>
+          <div class="field">
+            <label>Postcode</label>
+            <input type="text" id="zipcode" placeholder="1012 NE" value="1012 NE">
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary" style="width: 100%;">Opslaan</button>
+      </form>
+    </div>
+
+    <!-- TAB: SECURITY -->
+    <div id="securityTab" class="tab-content" style="display: none;">
+      <h3 style="margin-bottom: 24px;">Veiligheid</h3>
+      
+      <div style="background: rgba(201,168,76,0.08); border: 1px solid rgba(201,168,76,0.2); border-radius: 8px; padding: 20px; margin-bottom: 24px;">
+        <p style="font-size: 13px; color: var(--ivory);">Uw account is beveiligd met een sterk wachtwoord. U kunt dit hier wijzigen.</p>
+      </div>
+
+      <form onsubmit="changePassword(event)">
+        <div class="field" style="margin-bottom: 20px;">
+          <label>Huidig Wachtwoord</label>
+          <input type="password" placeholder="••••••••">
+        </div>
+
+        <div class="field" style="margin-bottom: 20px;">
+          <label>Nieuw Wachtwoord</label>
+          <input type="password" id="newPassword" placeholder="Min. 8 karakters">
+        </div>
+
+        <div class="field" style="margin-bottom: 20px;">
+          <label>Wachtwoord Bevestigen</label>
+          <input type="password" id="confirmPassword" placeholder="Bevestig nieuw wachtwoord">
+        </div>
+
+        <button type="submit" class="btn-primary" style="width: 100%;">Wachtwoord Wijzigen</button>
+      </form>
+
+      <hr style="border: none; border-top: 1px solid var(--border); margin: 32px 0;">
+
+      <h4 style="margin-bottom: 16px;">Aanmeldingen</h4>
+      <p style="font-size: 13px; color: var(--muted); margin-bottom: 16px;">Hier kunt u alle actieve sesies beheren.</p>
+      
+      <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin-bottom: 12px;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <p style="color: var(--white); font-weight: 500;">Chrome op Windows</p>
+            <p style="font-size: 12px; color: var(--muted);">Laatste activiteit: Nu</p>
+          </div>
+          <button class="btn-danger" style="padding: 8px 16px; font-size: 12px;">Afmelden</button>
+        </div>
+      </div>
+
+      <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 8px; padding: 16px;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <p style="color: var(--white); font-weight: 500;">Safari op iPhone</p>
+            <p style="font-size: 12px; color: var(--muted);">Laatste activiteit: 2 uur geleden</p>
+          </div>
+          <button class="btn-danger" style="padding: 8px 16px; font-size: 12px;">Afmelden</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: BILLING -->
+    <div id="billingTab" class="tab-content" style="display: none;">
+      <h3 style="margin-bottom: 24px;">Abonnement & Facturering</h3>
+      
+      <div style="background: rgba(201,168,76,0.08); border: 1px solid rgba(201,168,76,0.2); border-radius: 8px; padding: 24px; margin-bottom: 24px;">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px;">
+          <div>
+            <p style="font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;">Huidig Plan</p>
+            <p style="font-size: 20px; color: var(--white); font-weight: 600;">Premium</p>
+          </div>
+          <div>
+            <p style="font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;">Maandelijkse Kosten</p>
+            <p style="font-size: 20px; color: var(--gold); font-weight: 600;">€149/mnd</p>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 16px;">
+          <p style="font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;">Vervaldatum</p>
+          <p style="font-size: 15px; color: var(--white);">15 mei 2026</p>
+        </div>
+
+        <button class="btn-secondary" onclick="openModal('changePlan')">Plan Wijzigen</button>
+        <button class="btn-danger" style="margin-left: 8px; padding: 10px 20px;" onclick="cancelSubscription()">Opzeggen</button>
+      </div>
+
+      <h4 style="margin-bottom: 16px;">Factureringsgeschiedenis</h4>
+      <div class="dashboard-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Datum</th>
+              <th>Bedrag</th>
+              <th>Status</th>
+              <th>Actie</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>15 april 2026</td>
+              <td>€149.00</td>
+              <td><span class="status-badge status-completed">✓ Betaald</span></td>
+              <td><a href="#" style="color: var(--gold);">Download</a></td>
+            </tr>
+            <tr>
+              <td>15 maart 2026</td>
+              <td>€149.00</td>
+              <td><span class="status-badge status-completed">✓ Betaald</span></td>
+              <td><a href="#" style="color: var(--gold);">Download</a></td>
+            </tr>
+            <tr>
+              <td>15 februari 2026</td>
+              <td>€149.00</td>
+              <td><span class="status-badge status-completed">✓ Betaald</span></td>
+              <td><a href="#" style="color: var(--gold);">Download</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB: NOTIFICATIONS -->
+    <div id="notificationsTab" class="tab-content" style="display: none;">
+      <h3 style="margin-bottom: 24px;">Meldingsinstellingen</h3>
+      
+      <div style="display: flex; flex-direction: column; gap: 16px;">
+        <label style="display: flex; align-items: center; gap: 12px; cursor: pointer;">
+          <input type="checkbox" checked style="width: 18px; height: 18px;">
+          <span style="color: var(--white);">E-mailmeldingen voor betalingen</span>
+        </label>
+
+        <label style="display: flex; align-items: center; gap: 12px; cursor: pointer;">
+          <input type="checkbox" checked style="width: 18px; height: 18px;">
+          <span style="color: var(--white);">SMS-meldingen voor belangrijke updates</span>
+        </label>
+
+        <label style="display: flex; align-items: center; gap: 12px; cursor: pointer;">
+          <input type="checkbox" checked style="width: 18px; height: 18px;">
+          <span style="color: var(--white);">Wekelijkse voortgangsrapport</span>
+        </label>
+
+        <label style="display: flex; align-items: center; gap: 12px; cursor: pointer;">
+          <input type="checkbox" style="width: 18px; height: 18px;">
+          <span style="color: var(--white);">Promotionele aanbiedingen en updates</span>
+        </label>
+      </div>
+
+      <button class="btn-primary" style="width: 100%; margin-top: 28px;">Instellingen Opslaan</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- MODAL: CHANGE PLAN -->
+<div id="changePlanModal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 class="modal-title">Plan Wijzigen</h3>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+      <label style="background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 8px; padding: 16px; cursor: pointer; text-align: center;">
+        <input type="radio" name="plan" value="basis" style="display: none;">
+        <p style="font-weight: 500; margin-bottom: 8px; color: var(--white);">Basis</p>
+        <p style="color: var(--gold); font-size: 18px; font-weight: 700; margin-bottom: 8px;">€49</p>
+        <p style="font-size: 12px; color: var(--muted);">voor beginners</p>
+      </label>
+
+      <label style="background: rgba(201,168,76,0.1); border: 2px solid var(--gold); border-radius: 8px; padding: 16px; cursor: pointer; text-align: center;">
+        <input type="radio" name="plan" value="premium" checked style="display: none;">
+        <p style="font-weight: 500; margin-bottom: 8px; color: var(--gold);">Premium (Huidi)</p>
+        <p style="color: var(--gold); font-size: 18px; font-weight: 700; margin-bottom: 8px;">€149</p>
+        <p style="font-size: 12px; color: var(--muted);">populair</p>
+      </label>
+
+      <label style="background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 8px; padding: 16px; cursor: pointer; text-align: center;">
+        <input type="radio" name="plan" value="enterprise" style="display: none;">
+        <p style="font-weight: 500; margin-bottom: 8px; color: var(--white);">Enterprise</p>
+        <p style="color: var(--gold); font-size: 18px; font-weight: 700; margin-bottom: 8px;">€299</p>
+        <p style="font-size: 12px; color: var(--muted);">complex</p>
+      </label>
+    </div>
+
+    <button class="btn-primary" style="width: 100%; margin-top: 24px;" onclick="confirmPlanChange()">Plan Wijzigen</button>
+  </div>
+</div>
+
+<style>
+  .tab-btn {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 14px;
+    padding: 8px 0;
+    cursor: pointer;
+    transition: all 0.3s;
+    border-bottom: 2px solid transparent;
+  }
+
+  .tab-btn.active {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+
+  .tab-btn:hover {
+    color: var(--gold);
+  }
+
+  .tab-content {
+    animation: fadeUp 0.3s ease;
+  }
+
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
+
+<script src="app.js"></script>
+<script>
+  // Check auth
+  function checkAuth() {
+    const user = JSON.parse(localStorage.getItem('user'));
+    if (!user) {
+      window.location.href = 'login.html';
+      return;
+    }
+    
+    const [firstName, lastName] = user.name.split(' ');
+    document.getElementById('profileName').textContent = user.name;
+    document.getElementById('profileEmail').textContent = user.email;
+    document.getElementById('profileAvatar').textContent = user.avatar;
+    document.getElementById('firstName').value = firstName || '';
+    document.getElementById('lastName').value = lastName || '';
+  }
+
+  function switchTab(tab) {
+    // Hide all
+    document.querySelectorAll('.tab-content').forEach(el => el.style.display = 'none');
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    
+    // Show selected
+    document.getElementById(tab + 'Tab').style.display = 'block';
+    event.target.classList.add('active');
+  }
+
+  function updateAccount(e) {
+    e.preventDefault();
+    const user = JSON.parse(localStorage.getItem('user'));
+    
+    showNotification({
+      title: 'Account Geupdate',
+      message: 'Uw accountgegevens zijn succesvol bijgewerkt.',
+      type: 'success'
+    });
+
+    sendEmailNotification({
+      to: user.email,
+      subject: 'Account Geupdate - VinciDebt',
+      message: 'Uw accountgegevens zijn zojust bijgewerkt.'
+    });
+  }
+
+  function changePassword(e) {
+    e.preventDefault();
+    const newPassword = document.getElementById('newPassword').value;
+    const confirmPassword = document.getElementById('confirmPassword').value;
+    
+    if (newPassword !== confirmPassword) {
+      alert('Wachtwoorden komen niet overeen!');
+      return;
+    }
+
+    if (newPassword.length < 8) {
+      alert('Wachtwoord moet minimaal 8 karakters zijn!');
+      return;
+    }
+
+    const user = JSON.parse(localStorage.getItem('user'));
+    
+    showNotification({
+      title: 'Wachtwoord Gewijzigd',
+      message: 'Uw wachtwoord is succesvol gewijzigd.',
+      type: 'success'
+    });
+
+    sendEmailNotification({
+      to: user.email,
+      subject: 'Wachtwoord Gewijzigd - VinciDebt',
+      message: 'Uw wachtwoord is zojuist gewijzigd.'
+    });
+  }
+
+  function cancelSubscription() {
+    if (confirm('Weet u zeker dat u uw abonnement wilt opzeggen? Uw account en data blijven beschikbaar.')) {
+      showNotification({
+        title: 'Opzegging Verwerkt',
+        message: 'Uw abonnement wordt geannuleerd aan het einde van deze maand.',
+        type: 'success'
+      });
+
+      const user = JSON.parse(localStorage.getItem('user'));
+      sendEmailNotification({
+        to: user.email,
+        subject: 'Abonnement Geannuleerd - VinciDebt',
+        message: 'Uw abonnement zal aan het einde van deze maand worden geannuleerd. U kunt op elk moment terugkeren.'
+      });
+    }
+  }
+
+  function openModal(type) {
+    if (type === 'changePlan') {
+      document.getElementById('changePlanModal').classList.add('open');
+    }
+  }
+
+  function closeModal() {
+    document.getElementById('changePlanModal').classList.remove('open');
+  }
+
+  function confirmPlanChange() {
+    const plan = document.querySelector('input[name="plan"]:checked').value;
+    const prices = { basis: 49, premium: 149, enterprise: 299 };
+    
+    const user = JSON.parse(localStorage.getItem('user'));
+    
+    showNotification({
+      title: 'Plan Gewijzigd',
+      message: `U bent nu abonnee van het ${plan.charAt(0).toUpperCase() + plan.slice(1)} plan (€${prices[plan]}/mnd).`,
+      type: 'success'
+    });
+
+    sendEmailNotification({
+      to: user.email,
+      subject: 'Plan Gewijzigd - VinciDebt',
+      message: `Uw plan is gewijzigd naar ${plan.charAt(0).toUpperCase() + plan.slice(1)} voor €${prices[plan]}/maand. De wijziging gaat in op uw volgende factuurdatum.`
+    });
+
+    closeModal();
+  }
+
+  function logout() {
+    if (confirm('Weet u zeker dat u wilt uitloggen?')) {
+      localStorage.removeItem('user');
+      window.location.href = 'index.html';
+    }
+  }
+
+  function showNotification(data) {
+    const notif = document.createElement('div');
+    notif.className = `notification ${data.type}`;
+    notif.innerHTML = `<strong>${data.title}:</strong> ${data.message}`;
+    document.body.appendChild(notif);
+    
+    setTimeout(() => notif.remove(), 5000);
+  }
+
+  function sendEmailNotification(data) {
+    console.log('📧 E-mail verzonden:', data);
+  }
+
+  window.onclick = function(event) {
+    const modal = document.getElementById('changePlanModal');
+    if (event.target === modal) {
+      modal.classList.remove('open');
+    }
+  }
+
+  checkAuth();
+</script>
+
+</body>
+</html>
